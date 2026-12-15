@@ -1,0 +1,14 @@
+# Inter-Block & External Interface Contracts SSOT
+interfaces:
+  - name: "I2C1_SENSORS"
+    bus_type: "i2c"
+    driver_rail: "VDD_3V3"
+    receiver_rail: "VDD_3V3"
+    always_co_powered: true
+    v_oh_min: 2.90
+    v_ol_max: 0.40
+    v_ih_max: 2.31
+    v_il_min: 0.99
+    pullup_ohm: 4700
+    esd_protection: "internal_only"
+    notes: "Verify rise time with gemcad_power_and_spice_calc(action='i2c_pullup')"

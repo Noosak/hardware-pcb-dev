@@ -1,0 +1,233 @@
+# JLCPCB / 嘉立创 Standard PCB Fabrication & Stackup Profiles
+# Note: Always re-confirm final stackup & impedance table on JLCPCB/嘉立创 order page before tapeout.
+# Units: mm unless explicitly noted (oz, um, ohm, pct).
+
+vendor: "JLCPCB / 嘉立创"
+version: "2026-baseline"
+default_profile: "jlc_4l_7628_1p6mm"
+
+common_limits:
+  board_outline_tolerance_mm: 0.20
+  copper_to_edge_min_mm: 0.30
+  copper_to_edge_recommended_mm: 0.50
+  solder_mask_bridge_min_mm: 0.10     # Green mask standard; 0.12mm for matte black/white
+  solder_mask_expansion_mm: 0.05
+  silkscreen_width_min_mm: 0.153      # ~6 mil
+  silkscreen_height_min_mm: 1.00
+  silkscreen_to_pad_min_mm: 0.15
+  pth_hole_min_mm: 0.30               # Free standard tier (0.15mm paid / 4L+ via-in-pad)
+  pth_hole_max_mm: 6.30
+  npth_hole_min_mm: 0.50
+  impedance_tolerance_pct: 10.0
+
+profiles:
+  jlc_2l_1p6mm:
+    description: "JLC 2-Layer Standard FR-4, 1.6mm, 1oz outer copper (no controlled impedance)"
+    layers: 2
+    nominal_thickness_mm: 1.60
+    controlled_impedance_supported: false
+    design_rules:
+      min_trace_width_mm: 0.127       # 5 mil (free tier); recommended >= 0.15mm (6 mil)
+      recommended_trace_width_mm: 0.15
+      min_clearance_mm: 0.127         # 5 mil
+      recommended_clearance_mm: 0.15
+      min_via_drill_mm: 0.30
+      min_via_diameter_mm: 0.45       # Recommended 0.50-0.60mm for margin
+      recommended_via_drill_mm: 0.30
+      recommended_via_diameter_mm: 0.60
+      min_annular_ring_mm: 0.13
+    stackup:
+      - name: "F.Cu"
+        type: "copper"
+        thickness_mm: 0.035           # 1 oz
+      - name: "Core_FR4"
+        type: "dielectric"
+        material: "FR4_TG135"
+        thickness_mm: 1.53
+        er: 4.5
+        tan_d: 0.020
+      - name: "B.Cu"
+        type: "copper"
+        thickness_mm: 0.035           # 1 oz
+
+  jlc_4l_7628_1p6mm:
+    description: "JLC 4-Layer JLC04161H-7628, 1.6mm, 1oz outer / 0.5oz inner (general digital + USB/50R)"
+    layers: 4
+    stackup_code: "JLC04161H-7628"
+    nominal_thickness_mm: 1.60
+    controlled_impedance_supported: true
+    design_rules:
+      min_trace_width_mm: 0.090       # 3.5 mil free tier on 4L
+      recommended_trace_width_mm: 0.127
+      min_clearance_mm: 0.090         # 3.5 mil
+      recommended_clearance_mm: 0.127
+      min_via_drill_mm: 0.30          # 0.15-0.25mm available on 4L+ (check tier/fee)
+      min_via_diameter_mm: 0.45
+      recommended_via_drill_mm: 0.30
+      recommended_via_diameter_mm: 0.55
+      min_annular_ring_mm: 0.10
+      via_in_pad_epoxy_available: true
+    stackup:
+      - name: "F.Cu"
+        type: "copper"
+        thickness_mm: 0.035           # 1 oz
+      - name: "Prepreg_7628_Top"
+        type: "dielectric"
+        material: "7628"
+        thickness_mm: 0.2104
+        er: 4.40
+        tan_d: 0.020
+      - name: "In1.Cu"
+        type: "copper"
+        role: "GND_REF"
+        thickness_mm: 0.0175          # 0.5 oz (approx 15.2-17.5 um)
+      - name: "Core_FR4"
+        type: "dielectric"
+        material: "FR4_Core"
+        thickness_mm: 1.065
+        er: 4.60
+        tan_d: 0.020
+      - name: "In2.Cu"
+        type: "copper"
+        role: "PWR_OR_GND"
+        thickness_mm: 0.0175          # 0.5 oz
+      - name: "Prepreg_7628_Bot"
+        type: "dielectric"
+        material: "7628"
+        thickness_mm: 0.2104
+        er: 4.40
+        tan_d: 0.020
+      - name: "B.Cu"
+        type: "copper"
+        thickness_mm: 0.035           # 1 oz
+    typical_impedance_targets_hint:
+      # Indicative starting points only; ALWAYS verify with MATLAB rfpcb + JLC live calculator
+      single_ended_50ohm_outer_mm: 0.34
+      diff_90ohm_usb_outer_w_s_mm: [0.22, 0.15]
+      diff_100ohm_outer_w_s_mm: [0.18, 0.15]
+
+  jlc_4l_3313_1p6mm:
+    description: "JLC 4-Layer JLC04161H-3313, 1.6mm, thinner outer prepreg for tighter 50R/90R/100R traces"
+    layers: 4
+    stackup_code: "JLC04161H-3313"
+    nominal_thickness_mm: 1.60
+    controlled_impedance_supported: true
+    design_rules:
+      min_trace_width_mm: 0.090
+      recommended_trace_width_mm: 0.127
+      min_clearance_mm: 0.090
+      recommended_clearance_mm: 0.127
+      min_via_drill_mm: 0.30
+      min_via_diameter_mm: 0.45
+      recommended_via_drill_mm: 0.25
+      recommended_via_diameter_mm: 0.50
+      min_annular_ring_mm: 0.10
+      via_in_pad_epoxy_available: true
+    stackup:
+      - name: "F.Cu"
+        type: "copper"
+        thickness_mm: 0.035
+      - name: "Prepreg_3313_Top"
+        type: "dielectric"
+        material: "3313"
+        thickness_mm: 0.0994
+        er: 4.10
+        tan_d: 0.020
+      - name: "In1.Cu"
+        type: "copper"
+        role: "GND_REF"
+        thickness_mm: 0.0175
+      - name: "Core_FR4"
+        type: "dielectric"
+        material: "FR4_Core"
+        thickness_mm: 1.265
+        er: 4.60
+        tan_d: 0.020
+      - name: "In2.Cu"
+        type: "copper"
+        role: "PWR_OR_GND"
+        thickness_mm: 0.0175
+      - name: "Prepreg_3313_Bot"
+        type: "dielectric"
+        material: "3313"
+        thickness_mm: 0.0994
+        er: 4.10
+        tan_d: 0.020
+      - name: "B.Cu"
+        type: "copper"
+        thickness_mm: 0.035
+    typical_impedance_targets_hint:
+      single_ended_50ohm_outer_mm: 0.165
+      diff_90ohm_usb_outer_w_s_mm: [0.135, 0.15]
+      diff_100ohm_outer_w_s_mm: [0.115, 0.15]
+
+  jlc_6l_3313_1p6mm:
+    description: "JLC 6-Layer JLC06161H-3313, 1.6mm, 1oz outer / 0.5oz inner (dense MCU/FPGA/high-speed)"
+    layers: 6
+    stackup_code: "JLC06161H-3313"
+    nominal_thickness_mm: 1.60
+    controlled_impedance_supported: true
+    design_rules:
+      min_trace_width_mm: 0.090
+      recommended_trace_width_mm: 0.115
+      min_clearance_mm: 0.090
+      recommended_clearance_mm: 0.115
+      min_via_drill_mm: 0.15          # Via-in-pad with resin fill free on 6L+ at JLC (confirm tier)
+      min_via_diameter_mm: 0.30
+      recommended_via_drill_mm: 0.20
+      recommended_via_diameter_mm: 0.45
+      min_annular_ring_mm: 0.075
+      via_in_pad_epoxy_available: true
+    stackup:
+      - name: "F.Cu"
+        type: "copper"
+        thickness_mm: 0.035
+      - name: "Prepreg_3313_1"
+        type: "dielectric"
+        material: "3313"
+        thickness_mm: 0.0994
+        er: 4.10
+        tan_d: 0.020
+      - name: "In1.Cu"
+        type: "copper"
+        role: "GND_REF_1"
+        thickness_mm: 0.0175
+      - name: "Core_1"
+        type: "dielectric"
+        material: "FR4_Core"
+        thickness_mm: 0.55
+        er: 4.60
+        tan_d: 0.020
+      - name: "In2.Cu"
+        type: "copper"
+        role: "SIG_OR_PWR"
+        thickness_mm: 0.0175
+      - name: "Prepreg_2116_Mid"
+        type: "dielectric"
+        material: "2116"
+        thickness_mm: 0.115
+        er: 4.25
+        tan_d: 0.020
+      - name: "In3.Cu"
+        type: "copper"
+        role: "PWR_OR_SIG"
+        thickness_mm: 0.0175
+      - name: "Core_2"
+        type: "dielectric"
+        material: "FR4_Core"
+        thickness_mm: 0.55
+        er: 4.60
+        tan_d: 0.020
+      - name: "In4.Cu"
+        type: "copper"
+        role: "GND_REF_2"
+        thickness_mm: 0.0175
+      - name: "Prepreg_3313_2"
+        type: "dielectric"
+        material: "3313"
+        thickness_mm: 0.0994
+        er: 4.10
+        tan_d: 0.020
+      - name: "B.Cu"
+        type: "copper"
+        thickness_mm: 0.035

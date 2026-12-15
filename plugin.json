@@ -1,0 +1,11 @@
+{
+  "name": "hardware-pcb-dev",
+  "displayName": "Hardware & PCB Pre-Design Engineering",
+  "version": "1.0.0",
+  "description": "Portable first-principles PCB architecture, Datasheet PDF anchoring, fab stackup profiles (JLCPCB default), component derating baselines, Z3/MATLAB/ngspice multi-engine pre-schematic cross-verification, BGA fanout feasibility, and KiCad automated audit gates.",
+  "suggestedPrompts": [
+    "Freeze board_spec, power_tree, and pinmux SSOT for a new PCB project",
+    "Run Z3 + MATLAB + ngspice pre-schematic cross-verification on my power and analog frontend",
+    "Audit my KiCad schematic and PCB against SSOT, derating rules, and fab constraints"
+  ]
+}

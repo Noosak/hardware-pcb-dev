@@ -1,0 +1,24 @@
+# MCU / SoC Pinmux SSOT (Anchors Schematic Nets <-> Firmware pins.h / .overlay)
+device:
+  part: "TBD_MCU"
+  package: "TBD_PACKAGE"
+  datasheet_anchor: "[Datasheet Unverified]"
+  io_rail: "VDD_3V3"
+
+pins:
+  - pin: "PA9"
+    net: "UART1_TX"
+    function: "USART1_TX"
+    direction: "output"
+    pull: "none"
+    boot_strapping: false
+    firmware_symbol: "PIN_DEBUG_TX"
+
+  - pin: "BOOT0"
+    net: "MCU_BOOT0"
+    function: "BOOT0"
+    direction: "input"
+    pull: "pulldown_10k"
+    boot_strapping: true
+    boot_safe_state: "low"
+    firmware_symbol: "PIN_BOOT0"

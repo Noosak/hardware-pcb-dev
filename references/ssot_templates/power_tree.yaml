@@ -1,0 +1,49 @@
+# Power Tree SSOT (Strictly Acyclic DAG)
+rails:
+  - name: "VBUS_5V"
+    parent: null
+    topology: "source"
+    part: "USB-C_VBUS"
+    datasheet_anchor: "datasheets/usb_pd_spec.pdf#p1"
+    v_nom: 5.0
+    v_min: 4.75
+    v_max: 5.25
+    i_limit_min_a: 3.0
+    efficiency_min: 1.0
+    sequence_group: 0
+
+  - name: "VDD_3V3"
+    parent: "VBUS_5V"
+    topology: "buck"
+    part: "TBD_BUCK_IC"
+    datasheet_anchor: "[Datasheet Unverified]"
+    v_nom: 3.30
+    v_min: 3.20
+    v_max: 3.40
+    i_limit_min_a: 2.0
+    efficiency_min: 0.88
+    r_theta_ja_c_per_w: 45.0
+    sequence_group: 1
+
+loads:
+  - name: "MCU_CORE"
+    rail: "VDD_3V3"
+    domain: "DIG_CORE"
+    i_typ_a: 0.12
+    i_peak_a: 0.35
+    notes: "Include Wi-Fi/RF or peripheral TX peak current"
+
+components_derating:
+  # Optional critical passives/actives checked against references/derating_baseline.yaml
+  - refdes: "C_IN1"
+    kind: "mlcc_capacitor"
+    dielectric: "X7R"
+    rail: "VBUS_5V"
+    v_rated: 16.0
+    notes: "5.25V / 16V = 32.8% <= 50%"
+  - refdes: "L1"
+    kind: "inductor"
+    rail: "VDD_3V3"
+    i_peak_worst_a: 0.60
+    i_sat_a: 3.0
+    i_rms_a: 2.2

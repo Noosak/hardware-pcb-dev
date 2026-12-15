@@ -1,0 +1,52 @@
+# Hardware Component Derating Baseline Policy (Industrial / High-Reliability Default)
+# Override per-project in spec/board_spec.yaml only with documented rationale in ADR.
+
+version: "1.0"
+ambient_temp_default_c: 45.0          # Conservative enclosure ambient if unspecified
+
+rules:
+  mlcc_capacitor:
+    max_voltage_ratio: 0.50           # Operating V_max <= 50% of rated voltage (Class II X5R/X7R)
+    c0g_np0_max_voltage_ratio: 0.70   # Class I C0G/NP0 can operate up to 70% rated voltage
+    require_dc_bias_check: true       # Must verify effective C at operating V_dc + temp for buck/LDO output caps
+    min_temp_grade_power: "X7R"       # Prefer X7R/X5R for power rails; forbid Y5V/Z5U
+
+  electrolytic_or_polymer_cap:
+    max_voltage_ratio: 0.70           # Operating V_max <= 70% rated voltage (60% for aluminum electrolytic)
+    aluminum_max_voltage_ratio: 0.60
+    max_ripple_current_ratio: 0.80
+    min_temp_rating_c: 105
+
+  tantalum_capacitor:
+    max_voltage_ratio: 0.33           # Strict 3x voltage derating for MnO2 tantalum on low-impedance rails
+    polymer_tantalum_max_voltage_ratio: 0.50
+
+  resistor:
+    max_power_ratio: 0.50             # Worst-case steady power <= 50% of rated package power
+    max_voltage_ratio: 0.75           # Working voltage <= 75% of max element working voltage
+    feedback_divider_max_tol_pct: 1.0 # Voltage regulator feedback / precision sensing <= 1%
+
+  inductor:
+    min_isat_to_ipeak_ratio: 1.30     # I_sat >= 1.30 * I_peak_worst (prefer >= 1.40 for transient headroom)
+    min_irms_to_iload_ratio: 1.25     # I_rms (temp rise rating) >= 1.25 * I_out_max
+
+  mosfet:
+    max_vds_ratio: 0.75               # V_ds_peak (incl. ringing) <= 75% of V_DS(max)
+    max_vgs_ratio: 0.75               # V_gs_peak <= 75% of V_GS(max)
+    max_id_continuous_ratio: 0.70
+    max_junction_temp_c: 110.0        # Stay >= 40C below typical 150C Tj_max
+
+  diode_and_tvs:
+    max_vrrm_ratio: 0.75              # Reverse peak voltage <= 75% of V_RRM
+    tvs_vrwm_min_ratio_to_vrail_max: 1.05  # TVS standoff V_RWM >= 1.05 * V_rail_max
+    tvs_vc_max_ratio_to_ic_abs_max: 0.85   # TVS clamping voltage V_C <= 85% of protected IC Abs Max
+
+  regulator_and_ic:
+    max_junction_temp_c: 105.0        # Worst-case Tj = T_amb + P_diss * R_theta_JA <= 105C (or Tj_max - 20C)
+    min_current_headroom_ratio: 1.25  # Regulator I_limit_min >= 1.25 * sum(downstream peak currents)
+    ldo_min_dropout_margin_v: 0.15    # V_in_min - V_out_max >= V_dropout_max + 0.15V
+
+  logic_interface:
+    min_high_noise_margin_v: 0.20     # V_OH_min - V_IH_max >= 0.20V (or >= 10% V_DD for low-voltage rails)
+    min_low_noise_margin_v: 0.20      # V_IL_min - V_OL_max >= 0.20V
+    forbid_unpowered_backfeed: true   # Signal from powered domain into unpowered domain requires isolation/buffer/clamp analysis

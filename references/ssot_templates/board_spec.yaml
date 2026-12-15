@@ -1,0 +1,63 @@
+# Board Specification SSOT (Freeze before schematic capture)
+project_name: "example_board"
+revision: "RevA"
+fab_vendor: "JLCPCB"
+fab_profile: "jlc_4l_7628_1p6mm"   # See references/jlc_fab_profiles.yaml
+
+environment:
+  t_ambient_min_c: 0.0
+  t_ambient_max_c: 45.0
+  enclosure_airflow: "natural_convection"
+
+mechanical:
+  width_mm: 80.0
+  height_mm: 50.0
+  thickness_mm: 1.6
+  mounting_holes: "4x M3 NPTH or grounded per chassis strategy"
+
+domains:
+  - name: "PWR_HOT"
+    ground_ref: "GND_PWR"
+    notes: "Input protection & DC-DC switching hot loops"
+  - name: "DIG_CORE"
+    ground_ref: "GND"
+    notes: "MCU/SoC, digital buses, crystal"
+  - name: "ANALOG_SENS"
+    ground_ref: "GND"   # Solid unified GND plane with spatial partitioning; avoid split planes unless justified in ADR
+    notes: "Low-noise ADC / reference / sensor frontend"
+  - name: "EXT_IO_ESD"
+    ground_ref: "GND"
+    notes: "Connectors & TVS placed at board edge"
+
+impedance_targets:
+  - netclass: "USB_DP_DM"
+    type: "differential"
+    target_ohm: 90.0
+    tolerance_pct: 10.0
+    layer: "outer"
+    verified_width_mm: null   # Fill after MATLAB rfpcb + JLC verification
+    verified_spacing_mm: null
+    zone_clearance_mm: 0.60
+
+fanout_zones:
+  # Optional local neck-down rules for fine-pitch BGA/QFN packages (verified via scripts/bga_fanout_check.py)
+  - refdes: "U1"
+    pitch_mm: 0.80
+    min_trace_width_mm: 0.090
+    min_clearance_mm: 0.090
+    min_via_drill_mm: 0.30
+    min_via_diameter_mm: 0.45
+    allow_via_in_pad: false
+
+clearance_rules:
+  # Optional cross-domain / high-voltage isolation clearances
+  - name: "pwr_to_analog_clearance"
+    netclass_a: "PWR_HOT"
+    netclass_b: "ANALOG_SENS"
+    min_clearance_mm: 0.50
+
+length_matching:
+  - name: "usb_dp_dm_skew"
+    netclass: "USB_DP_DM"
+    max_length_mm: 100.0
+    max_skew_mm: 0.50
