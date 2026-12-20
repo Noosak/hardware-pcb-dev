@@ -11,8 +11,8 @@ Treat KiCad project artifacts (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad
 
 ## 1. Tooling Priority (KiCad CLI + GemCAD)
 
-- **Native KiCad CLI & `pcbnew`**: `<plugin>/scripts/kicad_audit.py` wraps `kicad-cli` (`sch erc`, `sch export netlist/bom/pdf`, `pcb drc`, `pcb export gerbers/drill/pos/step`, `pcb render`, `jobset run`), resolving the binary via `--kicad-bin`, `KICAD_BIN`, or `PATH`.
-- **GemCAD Integration**: Pair with `kicad_pcb_and_drc`, `gemcad_query_model_db` (SQLite queries over `ecad_layers`, `ecad_components`, `ecad_nets`, `ecad_drcs`), and `gemcad_viewer_open` (interactive 2D PCB / schematic / 3D STEP inspection in the Side Panel).
+- **Native KiCad CLI & `pcbnew`**: Primary default engine. `<plugin>/scripts/kicad_audit.py` wraps `kicad-cli` (`sch erc`, `sch export netlist/bom/pdf`, `pcb drc`, `pcb export gerbers/drill/pos/step`, `pcb render`, `jobset run`), resolving the binary via `--kicad-bin`, `KICAD_BIN`, or `PATH`.
+- **Optional GemCAD Integration (`cad` plugin enabled)**: When `cad` is enabled, optionally pair with `kicad_pcb_and_drc`, `gemcad_query_model_db` (SQLite queries over `ecad_layers`, `ecad_components`, `ecad_nets`, `ecad_drcs`), and `gemcad_viewer_open` (interactive 2D/3D inspection in the Side Panel). When `cad` is disabled, use `scripts/kicad_audit.py` / `kicad-cli` and `pcbnew` directly.
 
 ## 2. Four-Stage Hardware Sign-Off Gates
 
@@ -27,13 +27,13 @@ Treat KiCad project artifacts (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad
 - **BOM Derating Audit**:
   - Verify every passive/active part has MPN (or JLC LCSC C-code), package, voltage/power rating, and passes `references/derating_baseline.yaml`.
 
-### Gate 2 — PCB Constraints, Geometry & DRC (`kicad-cli pcb drc` + `pcbnew` / `gemcad_query_model_db`)
+### Gate 2 — PCB Constraints, Geometry & DRC (`kicad-cli pcb drc` + `pcbnew` / optional `gemcad_query_model_db`)
 - Generate the project's custom `.kicad_dru` directly from SSOT before layout via `scripts/generate_kicad_dru.py --board-spec spec/board_spec.yaml --out <project>.kicad_dru` so KiCad's Push-and-Shove interactive router and `kicad-cli pcb drc` enforce identical JLC fab limits, MATLAB-verified impedance widths/gaps, local BGA neck-down zones, cross-domain clearances, and skew limits.
 - Keep critical networks (switching power hot loops, crystals/clocks, low-noise analog, controlled-impedance/differential pairs, ESD discharge paths) strictly hand-routed with KiCad Push-and-Shove; use scripts/plugins (`Replicate Layout`, dogbone/VIP fanout) only for regular geometric repetition and never autoroute critical rails/high-speed buses.
 - Verify KiCad Board Setup stackup, minimum trace width, clearance, via drill/diameter, copper-to-edge, and silkscreen rules meet or exceed the project's `jlc_fab_profiles.yaml` profile.
 - Verify controlled-impedance netclasses match the MATLAB `rfpcb` verified trace widths/spacings.
 - Zero DRC **errors** and zero unconnected items (`unrouted_count == 0`).
-- Query `pcbnew` / `gemcad_query_model_db` to confirm critical layout invariants:
+- Query `pcbnew` (or optional `gemcad_query_model_db` when `cad` is enabled) to confirm critical layout invariants:
   - Decoupling capacitors placed adjacent to IC power pins.
   - Power hot loops (Buck input cap -> switch -> inductor -> output cap -> GND) minimized.
   - Crystal load caps and tracks short, guarded, away from switching nodes.
@@ -47,7 +47,7 @@ Before exporting manufacturing files, inspect from 4 independent angles:
 4. **DFT & Bring-Up**: Test points on every power rail + GND clips, 0Ω isolation resistors on major rails (allows testing power tree before powering MCU/loads), accessible SWD/UART/BOOT headers.
 
 ### Gate 4 — Reproducible Release & Rev-A Bring-Up Playbook
-- Generate manufacturing outputs reproducibly via `kicad-cli jobset run` (or `scripts/kicad_audit.py --export-mfg`): Gerber + Excellon Drill + BOM + CPL (JLC rotation-checked) + STEP + top/bottom 3D PNG renders (`kicad-cli pcb render`) inspected via `read_file` or `gemcad_viewer_open`.
+- Generate manufacturing outputs reproducibly via `kicad-cli jobset run` (or `scripts/kicad_audit.py --export-mfg`): Gerber + Excellon Drill + BOM + CPL (JLC rotation-checked) + STEP + top/bottom 3D PNG renders (`kicad-cli pcb render`) inspected via `read_file` (or optional `gemcad_viewer_open` when `cad` is enabled).
 - Write `docs/bringup_plan.md` BEFORE ordering boards:
   1. Unpowered rail-to-GND continuity/resistance check table.
   2. Current-limited bench PSU bring-up sequence (with 0Ω rail jumpers open first).
