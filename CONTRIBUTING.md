@@ -4,8 +4,8 @@ Keep every hardware verification script, reference profile, and rule portable, d
 
 1. **Script-First Over Prose Accretion**:
    - Encode mechanically checkable electrical, SSOT, DRC, and geometry rules directly in `scripts/` (such as `scripts/ssot_z3_check.py`, `scripts/generate_kicad_dru.py`, and `scripts/bga_fanout_check.py`) with regression tests in `tests/test_hardware_pcb_dev.py` instead of duplicating prose.
-2. **Anti-Bloat & Line-Ending Ceilings**:
-   - Keep `rules/AGENTS.md` under `5,800` bytes and `< 400` chars per line.
+2. **Anti-Bloat, On-Demand Loading & Line-Ending Ceilings**:
+   - Keep this domain plugin at `0 B` always-on rules (no `rules/*.md`; place domain rules in on-demand `skills/*/SKILL.md`).
    - Keep every `.md` line under `600` chars and every `.py` file under `800` lines.
    - Keep strict LF (`\n`, zero `\r`) line endings across `.md`, `.py`, `.sh`, `.ps1`, `.json`, `.toml`, `.yaml`, `.yml`, `.gitignore`, `LICENSE`, and `.githooks/*`.
 3. **Portability & Zero Coupling**:

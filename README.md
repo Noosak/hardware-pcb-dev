@@ -4,10 +4,9 @@ A portable AI coding agent plugin (Agent Skills / Antigravity compatible) that b
 
 Zero machine-specific paths are hardcoded: all tools resolve via `PATH`, `KICAD_BIN`, `NGSPICE_LIB`, or CLI flags across Windows, Linux, and macOS.
 
-## Included Skills & Rules
+## Included Skills (On-Demand — `0 B` Always-On Rules)
 
-- `rules/AGENTS.md`: Always-on hardware pre-design rigor (Datasheet zero-hallucination anchoring, `Abstract → Prove → Cross-Validate → Draw`, fab-profile anchoring).
-- `skills/hardware-architecture`: Physical domain orthogonality, SSOT YAML schemas (`board_spec`, `power_tree`, `pinmux`, `interfaces`), component derating policy, fab stackup baselines, BGA escape checks, and lightweight Hardware ADRs.
+- `skills/hardware-architecture`: Physical domain orthogonality, SSOT YAML schemas (`board_spec`, `power_tree`, `pinmux`, `interfaces`), Datasheet zero-hallucination anchoring (`datasheets/<part>.pdf#p<page>`), component derating policy, fab stackup baselines, BGA escape checks, and lightweight Hardware ADRs.
 - `skills/pcb-cross-verification`: Multi-engine pre-schematic verification matrix pairing **Z3 SMT** (worst-case corners, power DAG, derating, pinmux) ↔ **MATLAB** (`rfpcb`/`control`/`simulink`/`signal`) ↔ **ngspice** (nonlinear `.ac`/`.tran`) ↔ **Touchstone SI/TDR** ↔ **TLA+** (power sequencing & fault latches).
 - `skills/kicad-audit-gate`: KiCad CLI (`erc`/`drc`/netlist/BOM/3D render/`jobset`), custom `.kicad_dru` rule generation, SSOT anti-drift checks, DFM/DFT four-perspective review, and Rev-A bring-up planning.
 

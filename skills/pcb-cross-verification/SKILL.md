@@ -5,6 +5,8 @@ description: "Multi-engine pre-schematic hardware verification methodology pairi
 
 # Pre-Schematic Multi-Engine Cross-Verification
 
+Prerequisite: freeze `spec/{board_spec,power_tree,pinmux,interfaces}.yaml` anchored to `references/jlc_fab_profiles.yaml` and `datasheets/<part>.pdf#p<page>` (`hardware-architecture`) before running this workflow.
+
 Never rely on typical-value hand calculations or a single solver before committing a design to schematic and PCB layout. Pair two independent engines for every critical electrical invariant so modeling mistakes or tool bugs are caught immediately.
 
 ## 1. Engine Routing & Cross-Validation Matrix

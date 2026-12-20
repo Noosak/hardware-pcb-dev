@@ -5,6 +5,8 @@ description: "KiCad automated schematic ERC, PCB DRC, custom .kicad_dru generati
 
 # KiCad Automated Audit & Pre-Tapeout Gate
 
+Prerequisite: freeze `spec/{board_spec,power_tree,pinmux,interfaces}.yaml` anchored to `references/jlc_fab_profiles.yaml` and `datasheets/<part>.pdf#p<page>` (`hardware-architecture`) before running this workflow.
+
 Treat KiCad project artifacts (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad_dru`, exported netlists and BOMs) as verifiable source code subject to automated CI gates — never rely solely on eyeballing screenshots.
 
 ## 1. Tooling Priority (KiCad CLI + GemCAD)
