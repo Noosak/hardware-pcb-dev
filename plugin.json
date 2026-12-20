@@ -7,5 +7,7 @@
     "Freeze board_spec, power_tree, and pinmux SSOT for a new PCB project",
     "Run Z3 + MATLAB + ngspice pre-schematic cross-verification on my power and analog frontend",
     "Audit my KiCad schematic and PCB against SSOT, derating rules, and fab constraints"
-  ]
+  ],
+  "author": "Noosak",
+  "repository": "https://github.com/Noosak/hardware-pcb-dev"
 }
