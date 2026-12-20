@@ -49,3 +49,9 @@ For major irreversible forks (2L vs 4L/6L stackup, Buck vs LDO, isolated vs non-
 ## 5. Handoff to Verification
 
 Once `spec/*.yaml` and core datasheets are frozen, proceed directly to **`pcb-cross-verification`** before drawing full schematics.
+
+## Boundary & Stop Conditions
+
+- **Out of boundary**: Pre-design YAML architecture does not replace SPICE/EM simulation, KiCad ERC/DRC, thermal imaging, or bench bring-up measurements.
+- **Forbidden wrong defaults**: Never recall IC pin numbers, Abs-Max ratings, `V_FB` references, strapping polarity, or package pad dimensions from memory.
+- **Fail-closed stop**: Tag any parameter lacking a local `datasheets/<part>.pdf#p<page>` anchor as `[Datasheet Unverified]` / `[BLOCKED_SPEC_UNANCHORED]` and halt schematic pin assignment until verified.

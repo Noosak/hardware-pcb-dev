@@ -50,3 +50,9 @@ Before exporting manufacturing files, inspect from 4 independent angles:
   1. Unpowered rail-to-GND continuity/resistance check table.
   2. Current-limited bench PSU bring-up sequence (with 0Ω rail jumpers open first).
   3. Expected rail voltages, ripple limits, power-up sequencing oscilloscope captures, and first-flash checklist.
+
+## Boundary & Stop Conditions
+
+- **Out of boundary**: Automated ERC/DRC/netlist checks do not replace hands-on electrical bring-up, SI/EMI lab testing, or fab-side live CAM/stackup confirmation.
+- **Forbidden wrong defaults**: Never sign off tapeout from dense schematic screenshots alone, ignore `unrouted_count > 0`, or autoroute critical power hot loops and controlled-impedance pairs.
+- **Fail-closed stop**: Halt release export and emit `[BLOCKED_MISSING_PREREQ]` if `kicad-cli` or `spec/*.yaml` is missing, or `[BLOCKED_SPEC_UNANCHORED]` on unwaived ERC/DRC errors and missing MPN/LCSC anchors.

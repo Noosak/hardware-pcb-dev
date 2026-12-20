@@ -42,3 +42,9 @@ Never rely on typical-value hand calculations or a single solver before committi
 - **Zero fabricated physics**: Never invent ripple, phase margin, impedance, or thermal numbers without running a real solver.
 - **Record exact assumptions**: State every modeled assumption (e.g., ideal switch vs RDS(on), ESR, ambient temperature, copper weight) and any residual gap requiring bench measurement on Rev A (oscilloscope ripple/Bode/thermal camera).
 - **Pre-expansion empirical gate**: When an uncertain IC behavior or sensor frontend cannot be trusted from simplified SPICE models alone, validate on an EVB/breadboard before laying out the full PCB.
+
+## Boundary & Stop Conditions
+
+- **Out of boundary**: Simplified analytical/SPICE models cannot prove unmodeled parasitics, EMI/EMC compliance, switching ringing, or vendor silicon errata.
+- **Forbidden wrong defaults**: Never invent ripple, phase margin, impedance, or thermal numbers without running a real solver, or trust single-engine `txlineMicrostrip` beyond `t/h <= 0.1`.
+- **Fail-closed stop**: Stop and emit `[BLOCKED_MISSING_PREREQ]` / `PARTIAL / UNVERIFIED` if MATLAB, `ngspice`, `z3_smt`, or fab stackup profiles are missing; flag board-level unknowns for Rev-A EVB/bench measurement.
