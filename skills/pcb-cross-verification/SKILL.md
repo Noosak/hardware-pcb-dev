@@ -37,7 +37,10 @@ Never rely on typical-value hand calculations or a single solver before committi
 ### Step C — Run Controlled Impedance Cross-Validation (When High-Speed / RF Present)
 1. Load exact dielectric thickness, `Er`, `tan_d`, and copper thickness from `references/jlc_fab_profiles.yaml` (matching `spec/board_spec.yaml`).
 2. Run a MATLAB `rfpcb` batch script (local `matlab -batch`, or optional `comsol_or_matlab_batch_run` when `cad` is enabled) to compute `Z0` / `Zdiff` vs trace width/spacing and export `.s2p`/`.s4p` Touchstone data if channel loss/TDR matters.
-   - **Verified Gotcha (MATLAB RF Toolbox `txlineMicrostrip`)**: `rf.internal.txline.microstrip` rejects `Thickness / Height > 0.1` (which triggers on 1oz `0.035mm` copper over thin prepreg such as `7628` `0.2104mm` or `3313` `0.0994mm`). Always pair `txlineMicrostrip` (capped at `t <= 0.1*h`) with thick-copper IPC-2141 / Wadell or 2.5D MoM `pcbStack`/`microstripLine` cross-check, and confirm final width on the fab's live impedance calculator before tapeout.
+   - **Verified Gotcha (MATLAB RF Toolbox `txlineMicrostrip`)**:
+     - `rf.internal.txline.microstrip` rejects `Thickness / Height > 0.1` (triggers on 1oz `0.035mm` copper over thin prepreg such as `7628` `0.2104mm` or `3313` `0.0994mm`).
+     - Always pair `txlineMicrostrip` (capped at `t <= 0.1*h`) with thick-copper IPC-2141 / Wadell or 2.5D MoM `pcbStack`/`microstripLine` cross-check.
+     - Confirm final width on the fab's live impedance calculator before tapeout.
 3. Inspect `.s2p`/`.s4p` with `gemcad_analyze_touchstone` (when `cad` is enabled) or local Python/scikit-rf scripts, and lock the verified trace widths/spacings into `spec/board_spec.yaml` for KiCad netclasses.
 
 ## 3. Non-Negotiable Verification Hygiene

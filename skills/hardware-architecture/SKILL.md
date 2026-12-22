@@ -21,7 +21,9 @@ Before opening KiCad Schematic Editor, create and freeze four machine-readable S
 1. `spec/board_spec.yaml`:
    - Target fab profile (`references/jlc_fab_profiles.yaml`, default `jlc_4l_7628_1p6mm` or `jlc_4l_3313_1p6mm` for 4-layer, `jlc_2l_1p6mm` for 2-layer, `jlc_6l_3313_1p6mm` for 6-layer).
    - Ambient temperature, enclosure/thermal envelope, mechanical dimensions, mounting/keepout constraints, and derating overrides (default: `references/derating_baseline.yaml`).
-   - High-density IC fanout zones (`fanout_zones`), controlled impedance netclasses (`impedance_targets`), cross-domain clearances (`clearance_rules`), and length/skew budgets (`length_matching`). For any BGA or fine-pitch package, run `scripts/bga_fanout_check.py --pitch-mm <P>` BEFORE freezing layer count so dogbone vs. via-in-pad (JLC 4L vs 6L) is settled upfront.
+   - High-density IC fanout zones (`fanout_zones`) and controlled impedance netclasses (`impedance_targets`).
+     - For any BGA or fine-pitch package, run `scripts/bga_fanout_check.py --pitch-mm <P>` BEFORE freezing layer count so dogbone vs. via-in-pad (JLC 4L vs 6L) is settled upfront.
+   - Cross-domain clearances (`clearance_rules`) and length/skew budgets (`length_matching`).
 2. `spec/power_tree.yaml`:
    - Strictly acyclic DAG of all power rails (`root` input -> protection -> converters -> downstream loads).
    - Every rail declares `v_nom`, `v_min`, `v_max`, `i_limit_min_a`, `topology` (`buck`/`boost`/`ldo`/`source`), `efficiency_min`, `r_theta_ja`, and datasheet anchor.

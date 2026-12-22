@@ -12,7 +12,10 @@ Treat KiCad project artifacts (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad
 ## 1. Tooling Priority (KiCad CLI + GemCAD)
 
 - **Native KiCad CLI & `pcbnew`**: Primary default engine. `<plugin>/scripts/kicad_audit.py` wraps `kicad-cli` (`sch erc`, `sch export netlist/bom/pdf`, `pcb drc`, `pcb export gerbers/drill/pos/step`, `pcb render`, `jobset run`), resolving the binary via `--kicad-bin`, `KICAD_BIN`, or `PATH`.
-- **Optional GemCAD Integration (`cad` plugin enabled)**: When `cad` is enabled, optionally pair with `kicad_pcb_and_drc`, `gemcad_query_model_db` (SQLite queries over `ecad_layers`, `ecad_components`, `ecad_nets`, `ecad_drcs`), and `gemcad_viewer_open` (interactive 2D/3D inspection in the Side Panel). When `cad` is disabled, use `scripts/kicad_audit.py` / `kicad-cli` and `pcbnew` directly.
+- **Optional GemCAD Integration (`cad` plugin enabled)**:
+  - When `cad` is enabled, optionally pair with `kicad_pcb_and_drc` and `gemcad_query_model_db` (SQLite queries over `ecad_layers`, `ecad_components`, `ecad_nets`, `ecad_drcs`).
+  - Use `gemcad_viewer_open` for interactive 2D/3D inspection in the Side Panel.
+  - When `cad` is disabled, use `scripts/kicad_audit.py` / `kicad-cli` and `pcbnew` directly.
 
 ## 2. Four-Stage Hardware Sign-Off Gates
 
@@ -28,7 +31,9 @@ Treat KiCad project artifacts (`.kicad_sch`, `.kicad_pcb`, `.kicad_pro`, `.kicad
   - Verify every passive/active part has MPN (or JLC LCSC C-code), package, voltage/power rating, and passes `references/derating_baseline.yaml`.
 
 ### Gate 2 — PCB Constraints, Geometry & DRC (`kicad-cli pcb drc` + `pcbnew` / optional `gemcad_query_model_db`)
-- Generate the project's custom `.kicad_dru` directly from SSOT before layout via `scripts/generate_kicad_dru.py --board-spec spec/board_spec.yaml --out <project>.kicad_dru` so KiCad's Push-and-Shove interactive router and `kicad-cli pcb drc` enforce identical JLC fab limits, MATLAB-verified impedance widths/gaps, local BGA neck-down zones, cross-domain clearances, and skew limits.
+- Generate the project's custom `.kicad_dru` directly from SSOT before layout via `scripts/generate_kicad_dru.py --board-spec spec/board_spec.yaml --out <project>.kicad_dru`:
+  - Keeps KiCad's Push-and-Shove interactive router and `kicad-cli pcb drc` enforcing identical JLC fab limits and MATLAB-verified impedance widths/gaps.
+  - Enforces local BGA neck-down zones, cross-domain clearances, and skew limits from the same file.
 - Keep critical networks (switching power hot loops, crystals/clocks, low-noise analog, controlled-impedance/differential pairs, ESD discharge paths) strictly hand-routed with KiCad Push-and-Shove; use scripts/plugins (`Replicate Layout`, dogbone/VIP fanout) only for regular geometric repetition and never autoroute critical rails/high-speed buses.
 - Verify KiCad Board Setup stackup, minimum trace width, clearance, via drill/diameter, copper-to-edge, and silkscreen rules meet or exceed the project's `jlc_fab_profiles.yaml` profile.
 - Verify controlled-impedance netclasses match the MATLAB `rfpcb` verified trace widths/spacings.
