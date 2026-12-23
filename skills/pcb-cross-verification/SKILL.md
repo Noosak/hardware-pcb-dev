@@ -13,7 +13,7 @@ Never rely on typical-value hand calculations or a single solver before committi
 
 | Verification Domain | Primary Engine | Independent Cross-Check Engine | Pass Criterion |
 | :--- | :--- | :--- | :--- |
-| **Power tree DAG, current headroom, derating, worst-case logic levels, pinmux/strapping** | **Z3 SMT** (`z3_smt` MCP + `scripts/ssot_z3_check.py`) | **Python `sympy`/`numpy`** or **MATLAB `optim`** | `UNSAT` on negated invariant + `check_vacuity=True` (`SAT` witness); zero pin/strapping/backfeed conflicts |
+| **Power tree DAG, current headroom, derating, worst-case logic levels, pinmux/strapping** | **Deterministic SSOT + Z3 SMT** (`scripts/ssot_z3_check.py` + `z3_smt` MCP) | **Python `sympy`/`numpy`** or **MATLAB `optim`** | `UNSAT` on negated invariant + `check_vacuity=True` (`SAT` witness); zero pin/strapping/backfeed conflicts |
 | **DC-DC / LDO sizing, divider tolerance, I2C pull-ups, rail LC filters** | **Local `scripts/ngspice_dll_runner.py` / `ngspice`** (optional `gemcad_power_and_spice_calc` when `cad` plugin is enabled) | **Python `sympy`/`numpy`** or **Z3 SMT** worst-case divider/operating checks | Ripple, droop, DC operating point, and rise time match within expected modeling tolerance (`<5–10%`) |
 | **Control loop stability (Buck/Boost compensation, op-amp phase margin, active filters)** | **MATLAB** (local `matlab -batch`, or optional `comsol_or_matlab_batch_run` when `cad` enabled; `control` / `slcontrol` / `signal` / `simulink`) | **Headless `ngspice` `.ac` & `.tran`** | Phase margin `>= 45°` (target `>= 55°`), gain margin `>= 10 dB`, step overshoot agrees between linear & nonlinear models |
 | **Controlled impedance & high-speed traces (50Ω, 90Ω USB, 100Ω diff, RF)** | **MATLAB `rfpcb` / `rf` / `serdes`** anchored to `references/jlc_fab_profiles.yaml` | **Optional `gemcad_analyze_touchstone`** (`.s2p`/`.s4p` TDR & IL/RL when `cad` enabled) + **JLC live stackup check** | Target `Z0` within `±5%` nominal (leaving room for JLC `±10%` fab tolerance); S11/S21 meet protocol budget |
@@ -30,7 +30,7 @@ Never rely on typical-value hand calculations or a single solver before committi
 1. When the `cad` plugin is enabled, optionally size regulators and passive networks with `gemcad_power_and_spice_calc`; when `cad` is disabled, use Python analytical checks + `scripts/ngspice_dll_runner.py` directly.
 2. Verify small-signal frequency response, filter roll-off, or compensation loop margins in **MATLAB** (local `matlab -batch`, or optional `comsol_or_matlab_batch_run(solver="matlab", script_code=...)` when `cad` is enabled). Always emit `GEMCAD_RESULT_JSON:<json>` from MATLAB scripts for machine-readable comparison.
 3. Verify nonlinear transient behavior (startup inrush, load-step droop, saturation, diode drop, TVS clamping) in **ngspice**:
-   - Prefer `ngspice_run_simulation` when standalone `ngspice` CLI is on `PATH`.
+   - Prefer `ngspice_run_simulation` when the `cad` plugin is enabled and standalone `ngspice` CLI is on `PATH`.
    - Otherwise run `scripts/ngspice_dll_runner.py`, which dynamically loads KiCad's bundled shared `ngspice` library via `NGSPICE_LIB`, `KICAD_BIN`, or `PATH`.
 4. Compare primary vs cross-check metrics explicitly in a table (Delta `%`, root cause of any linear-vs-nonlinear discrepancy).
 

@@ -52,7 +52,7 @@ Before exporting manufacturing files, inspect from 4 independent angles:
 4. **DFT & Bring-Up**: Test points on every power rail + GND clips, 0Ω isolation resistors on major rails (allows testing power tree before powering MCU/loads), accessible SWD/UART/BOOT headers.
 
 ### Gate 4 — Reproducible Release & Rev-A Bring-Up Playbook
-- Generate manufacturing outputs reproducibly via `kicad-cli jobset run` (or `scripts/kicad_audit.py --export-mfg`): Gerber + Excellon Drill + BOM + CPL (JLC rotation-checked) + STEP + top/bottom 3D PNG renders (`kicad-cli pcb render`) inspected via `read_file` (or optional `gemcad_viewer_open` when `cad` is enabled).
+- Generate manufacturing outputs reproducibly via `kicad-cli jobset run` (plus `scripts/kicad_audit.py --sch <file> --pcb <file> --export-sch --render` for netlist/BOM/3D views): Gerber + Excellon Drill + BOM + CPL (JLC rotation-checked) + STEP + top/bottom 3D PNG renders (`kicad-cli pcb render`) inspected via `read_file` (or optional `gemcad_viewer_open` when `cad` is enabled).
 - Write `docs/bringup_plan.md` BEFORE ordering boards:
   1. Unpowered rail-to-GND continuity/resistance check table.
   2. Current-limited bench PSU bring-up sequence (with 0Ω rail jumpers open first).

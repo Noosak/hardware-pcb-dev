@@ -36,7 +36,7 @@ Before opening KiCad Schematic Editor, create and freeze four machine-readable S
 ## 3. Datasheet Zero-Hallucination Workflow
 
 1. Place official vendor PDFs under `docs/datasheets/`.
-2. Run `scripts/extract_datasheet.py <pdf> --out docs/datasheets/extracted/` to extract table of contents, pinout pages, Absolute Maximum Ratings, Recommended Operating Conditions, and feedback/strapping notes with exact `#p<page>` anchors.
+2. Run `scripts/extract_datasheet.py <pdf> --out-dir docs/datasheets/extracted/` to extract table of contents, pinout pages, Absolute Maximum Ratings, Recommended Operating Conditions, and feedback/strapping notes with exact `#p<page>` anchors.
 3. Cite `datasheets/<part>.pdf#p<N>` in `spec/*.yaml` and Hardware ADRs. Any parameter lacking a local PDF anchor MUST be marked `[Datasheet Unverified]` and resolved before schematic sign-off.
 
 ## 4. Lightweight Hardware ADR
