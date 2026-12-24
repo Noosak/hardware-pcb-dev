@@ -12,7 +12,7 @@ Apply the same boundary purity and pre-implementation discipline as `systems-arc
 - **Single core design goal per subcircuit**: Partition every board into explicit functional blocks (Power Input & Protection, Power Tree/Conversion, Clock & Reset, Core Compute/MCU/FPGA, Analog Front-End/Sensing, Power Drive/Actuation, External IO & ESD/Isolation).
 - **Zero-leakage electrical contracts**: Adjacent blocks communicate only across declared interface contracts: voltage rail (min/nom/max), peak/continuous current, logic standard (`V_OH/V_OL/V_IH/V_IL`), slew/impedance, isolation rating, and ground reference. Never allow switching noise, ground bounce, droop, or IO clamp back-feeding to leak across blocks.
 - **Orthogonal return planes**: Separate **Power/Hot-Loop return**, **High-Speed Digital return**, **Low-Noise Analog return**, **Isolated domain**, and **Chassis/ESD discharge** paths. Never route noisy power or switching return currents through analog reference paths.
-- **Fix limiters in their owning hardware block**: Solve ripple in the converter/LC stage, overshoot at the driver termination, and ADC aliasing in the analog anti-alias filter — never deform firmware to mask a broken electrical boundary.
+- **Fix physical defects in their owning hardware block**: Solve ripple in the converter/LC stage, overshoot at the driver termination, and ADC aliasing in the analog anti-alias filter — never deform firmware to mask a broken electrical boundary.
 
 ## 2. Mandatory Pre-Schematic SSOT (`spec/`)
 

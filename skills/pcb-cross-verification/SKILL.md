@@ -46,7 +46,7 @@ Never rely on typical-value hand calculations or a single solver before committi
 ## 3. Non-Negotiable Verification Hygiene
 - **Zero fabricated physics**: Never invent ripple, phase margin, impedance, or thermal numbers without running a real solver.
 - **Record exact assumptions**: State every modeled assumption (e.g., ideal switch vs RDS(on), ESR, ambient temperature, copper weight) and any residual gap requiring bench measurement on Rev A (oscilloscope ripple/Bode/thermal camera).
-- **Pre-expansion empirical gate**: When an uncertain IC behavior or sensor frontend cannot be trusted from simplified SPICE models alone, validate on an EVB/breadboard before laying out the full PCB.
+- **Pre-layout bench validation**: When an uncertain IC behavior or sensor frontend cannot be trusted from simplified SPICE models alone, validate on an EVB/breadboard before laying out the full PCB.
 
 ## Boundary & Stop Conditions
 
